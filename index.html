@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<!-- 🔒 PEMBATASAN KETAT: HANYA GOOGLE CHROME -->
+<script>
+(function(){
+  var ua = navigator.userAgent;
+  // Deteksi ketat: Harus mengandung Chrome/versi, Vendor Google Inc., dan BUKAN browser Chromium lain
+  var isChrome = /Chrome\/[0-9]+/.test(ua) && /Google Inc/.test(navigator.vendor) && 
+                 !/Edg/.test(ua) && !/OPR/.test(ua) && !/YaBrowser/.test(ua) && 
+                 !/Brave/.test(ua) && !/Vivaldi/.test(ua) && !/SamsungBrowser/.test(ua);
+  
+  if(!isChrome){
+    document.open();
+    document.write('<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Akses Ditolak</title><style>body{margin:0;font-family:system-ui,-apple-system,sans-serif;display:flex;justify-content:center;align-items:center;min-height:100vh;background:#f8f9fa;color:#212121}.card{background:#fff;padding:40px 30px;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,0.12);text-align:center;max-width:460px;width:90%}h1{color:#d32f2f;margin:0 0 10px;font-size:1.8rem}p{margin:0 0 20px;line-height:1.6;color:#555}a{display:inline-block;padding:12px 24px;background:#1a237e;color:#fff;text-decoration:none;border-radius:8px;font-weight:600;transition:0.2s}a:hover{background:#283593}</style></head><body><div class="card"><h1>🚫 Akses Ditolak</h1><p>Ujian ini <strong>hanya dapat diakses menggunakan Google Chrome</strong>. Silakan buka file ini kembali dengan Google Chrome.</p><a href="https://www.google.com/chrome/" target="_blank">🌐 Unduh Google Chrome</a></div></body></html>');
+    document.close();
+    if(typeof window.stop === 'function') window.stop();
+    throw new Error('Blocked: Non-Chrome browser');
+  }
+})();
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UJI COBA KE-2 Kelas 9</title>
+<style>
+:root {
+--primary: #1a237e;
+--primary-light: #3949ab;
+--accent: #ff6f00;
+--danger: #d32f2f;
+--success: #2e7d32;
+--bg: #f5f5f5;
+--card: #ffffff;
+--text: #212121;
+--text-light: #757575;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background: var(--bg);
+color: var(--text);
+min-height: 100vh;
+}
+.container { max-width: 900px; margin: 0 auto; padding: 20px; }
+.card {
+background: var(--card);
+border-radius: 12px;
+box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+padding: 30px;
+margin-bottom: 20px;
+}
+h1 { color: var(--primary); text-align: center; font-size: 1.5em; margin-bottom: 10px; }
+h2 { color: var(--primary-light); font-size: 1.2em; margin-bottom: 15px; border-bottom: 2px solid var(--primary-light); padding-bottom: 8px; }
+.subtitle { text-align: center; color: var(--text-light); margin-bottom: 20px; font-size: 0.9em; }
+.header-image { width: 100%; max-height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 20px; }
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; font-weight: 600; margin-bottom: 5px; color: var(--primary); }
+.form-group input, .form-group select {
+width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1em; transition: border-color 0.3s;
+}
+.form-group input:focus, .form-group select:focus { border-color: var(--primary-light); outline: none; }
+.btn {
+display: inline-block; padding: 12px 30px; border: none; border-radius: 8px; font-size: 1em; font-weight: 600; cursor: pointer; transition: all 0.3s; text-transform: uppercase; letter-spacing: 1px;
+}
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-light); transform: translateY(-2px); }
+.btn-accent { background: var(--accent); color: white; }
+.btn-accent:hover { background: #e65100; }
+.btn-success { background: var(--success); color: white; }
+.btn-block { display: block; width: 100%; text-align: center; }
+.timer-bar {
+position: fixed; top: 0; left: 0; right: 0; background: var(--primary); color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+.timer-bar .time { font-size: 1.3em; font-weight: bold; font-family: monospace; }
+.timer-bar .info { font-size: 0.85em; }
+.question-area { margin-top: 60px; }
+.question-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 5px; }
+.question-number { background: var(--primary); color: white; padding: 5px 15px; border-radius: 20px; font-weight: 600; font-size: 0.9em; }
+.question-badge { padding: 3px 10px; border-radius: 12px; font-size: 0.75em; font-weight: 600; }
+.badge-hots { background: #e1bee7; color: #6a1b9a; }
+.question-text {
+font-size: 1.05em; line-height: 1.8; margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px; border-left: 4px solid var(--primary-light);
+}
+.question-image { max-width: 100%; height: auto; border-radius: 8px; margin: 15px 0; display: block; margin-left: auto; margin-right: auto; }
+.options { display: flex; flex-direction: column; gap: 15px; }
+.option {
+display: flex; align-items: center; padding: 15px; border: 2px solid #e0e0e0; border-radius: 8px; cursor: pointer; transition: all 0.2s; flex-wrap: wrap;
+}
+.option:hover { border-color: var(--primary-light); background: #e8eaf6; }
+.option.selected { border-color: var(--primary); background: #e8eaf6; }
+.option input[type="radio"] { margin-right: 12px; accent-color: var(--primary); width: 18px; height: 18px; }
+.option-label { font-size: 1em; flex: 1; }
+.option-image { max-width: 200px; max-height: 150px; object-fit: contain; border-radius: 6px; margin-left: 10px; }
+.nav-buttons { display: flex; justify-content: space-between; margin-top: 25px; gap: 10px; }
+.progress-bar { background: #e0e0e0; border-radius: 10px; height: 8px; margin-bottom: 20px; overflow: hidden; }
+.progress-fill { background: linear-gradient(90deg, var(--primary), var(--accent)); height: 100%; border-radius: 10px; transition: width 0.3s; }
+.question-nav { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin-bottom: 20px; }
+.q-nav-btn {
+padding: 8px; border: 2px solid #e0e0e0; border-radius: 6px; background: white; cursor: pointer; font-size: 0.8em; font-weight: 600; text-align: center; transition: all 0.2s;
+}
+.q-nav-btn.answered { background: var(--success); color: white; border-color: var(--success); }
+.q-nav-btn.current { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(26,35,126,0.3); }
+.hidden { display: none !important; }
+/* MODAL KEAMANAN */
+#securityModal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); z-index: 10000; display: flex; justify-content: center; align-items: center; }
+#securityModal .modal-content { background: #fff; color: #333; padding: 30px; border-radius: 14px; max-width: 450px; width: 90%; text-align: center; box-shadow: 0 8px 30px rgba(0,0,0,0.4); animation: popIn 0.3s ease; }
+@keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+#securityModal h2 { color: var(--danger); margin-bottom: 10px; font-size: 1.4em; }
+#securityModal p { margin-bottom: 15px; line-height: 1.5; }
+#securityModal input { width: 100%; padding: 14px; border: 2px solid #ccc; border-radius: 8px; margin: 10px 0; font-size: 1.1em; text-align: center; letter-spacing: 3px; }
+#securityModal .btn { margin-top: 10px; }
+#securityModal .pin-error { color: var(--danger); font-weight: 600; margin-top: 8px; min-height: 20px; }
+#securityModal .violation-count { background: #ffebee; color: var(--danger); padding: 5px 10px; border-radius: 20px; font-size: 0.8em; display: inline-block; margin-bottom: 10px; }
+@media print {
+.timer-bar, .nav-buttons, .question-nav, #securityModal { display: none !important; }
+.question-area { margin-top: 0; }
+}
+@media (max-width: 600px) {
+.container { padding: 10px; }
+.card { padding: 15px; }
+.question-nav { grid-template-columns: repeat(5, 1fr); }
+.nav-buttons { flex-direction: column; }
+.nav-buttons .btn { width: 100%; }
+.option { flex-direction: column; align-items: flex-start; }
+.option-image { margin-left: 0; margin-top: 10px; }
+}
+</style>
+</head>
+<body>
+<div id="timerBar" class="timer-bar hidden">
+<span class="info" id="studentInfo">-</span>
+<span class="time" id="timerDisplay">01:30:00</span>
+</div>
+<div id="loginPage" class="container">
+<div class="card">
+<div style="height: 0; padding-bottom: calc(25.00%); position:relative; width: 100%;"><iframe allow="autoplay; gyroscope;" allowfullscreen height="100%" referrerpolicy="strict-origin" src="https://www.kapwing.com/e/69edbfc4df397eed6f83ec36" style="border:0; height:100%; left:0; overflow:hidden; position:absolute; top:0; width:100%" title="Embedded content made on Kapwing" width="100%"></iframe></div><p style="font-size: 12px; text-align: right;">Image edited on <a href="https://www.kapwing.com/video-editor">Kapwing</a></p>
+<h1>UJI COBA KE-2 Kelas 9</h1>
+<div style="background:#e3f2fd; border:2px solid #1565c0; border-radius:8px; padding:15px; margin-bottom:20px;">
+<strong>📋 Petunjuk Pengerjaan:</strong>
+<ul style="margin-left:20px; margin-top:10px; line-height:1.6;">
+<li>Jumlah soal: <strong>Berdoalah Sebelum Bekerja</strong></li>
+<li>Jumlah soal: <strong>40 Pilihan Ganda (A-D)</strong></li>
+<li>Waktu pengerjaan: <strong>90 menit</strong></li>
+<li>Soal ditampilkan <strong>satu per satu</strong></li>
+<li>Peserta boleh mengirim jawaban meskipun ada soal yang belum dijawab</li>
+<li>Jawaban yang sudah dikirim tidak dapat diubah.</li>
+<li><strong>⚠️ Keamanan:</strong> Jika terdeteksi pindah tab, membuka situs lain, atau layar sleeping, halaman akan terblokir. Verifikasi PIN diperlukan. Pelanggaran ke-3 mengakibatkan blokir permanen & auto-submit.</li>
+</ul>
+</div>
+<div class="form-group"><label>👤 Nama Lengkap</label><input type="text" id="inputNama" placeholder="Masukkan nama lengkap" required></div>
+<div class="form-group"><label>🔢 Nomor Peserta</label><input type="text" id="inputNoPeserta" placeholder="Masukkan nomor peserta" required></div>
+<div class="form-group"><label>🏫 Kelas</label><select id="inputKelas" required>
+<option value="">-- Pilih Kelas --</option>
+<option value="9A">9A</option><option value="9B">9B</option><option value="9C">9C</option>
+<option value="9D">9D</option><option value="9E">9E</option><option value="9F">9F</option>
+</select></div>
+<button type="button" class="btn btn-primary btn-block" onclick="startExam()">🚀 Mulai Ujian</button>
+</div>
+</div>
+<div id="examPage" class="hidden">
+<div class="container question-area">
+<div class="card">
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+<div class="question-nav" id="questionNav"></div>
+<div id="questionContainer"></div>
+<div class="nav-buttons">
+<button type="button" class="btn btn-primary" id="btnPrev" onclick="prevQuestion()">⬅ Sebelumnya</button>
+<button type="button" class="btn btn-accent" id="btnNext" onclick="nextQuestion()">Selanjutnya ➡</button>
+<button type="button" class="btn btn-success hidden" id="btnSubmit" onclick="confirmSubmit()">📤 KIRIM JAWABAN</button>
+</div>
+</div>
+</div>
+</div>
+<div id="resultPage" class="hidden">
+<div class="container">
+<div class="card result-card">
+<h1>📊 Hasil Asesmen</h1>
+<div id="resultContent"></div>
+<button type="button" class="btn btn-primary" onclick="window.print()" style="margin-top:20px;">🖨️ Cetak Hasil</button>
+</div>
+</div>
+</div>
+<!-- MODAL KEAMANAN -->
+<div id="securityModal" class="hidden">
+<div class="modal-content">
+<span class="violation-count" id="violationBadge">Pelanggaran ke-1</span>
+<h2 id="securityTitle">⚠️ Halaman Terblokir</h2>
+<p id="securityMessage">Anda terdeteksi keluar dari halaman ujian, membuka tab lain, atau perangkat sleeping.</p>
+<div id="pinSection">
+<input type="password" id="pinInput" placeholder="Masukkan Kode PIN" maxlength="10">
+<button type="button" class="btn btn-primary btn-block" onclick="verifySecurityPin()">✅ Verifikasi & Lanjutkan</button>
+<div class="pin-error" id="pinError"></div>
+</div>
+<div id="permanentBlockSection" class="hidden">
+<p style="color:var(--danger); font-weight:bold; margin:10px 0;">🚫 Anda telah melanggar aturan keamanan 3 kali.</p>
+<p>Ujian dihentikan permanen. Jawaban akan otomatis dikirim sesuai progres Anda.</p>
+<button type="button" class="btn btn-accent btn-block" onclick="forceSubmit()" style="margin-top:15px;">📤 Kirim Jawaban & Selesai</button>
+</div>
+</div>
+</div>
+<script>
+const SOAL_PG = [
+{
+    id: 1,
+    topik: "Operasi Aljabar - Penjumlahan & Pengurangan",
+    hots: false,
+    gambar: null,
+    soal: "Hasil dari (4a + 3b) - (2a - 5b) adalah...",
+    opsi: [
+      {label: "A. 2a + 8b", gambar: null},
+      {label: "B. 6a + 8b", gambar: null},
+      {label: "C. 2a - 2b", gambar: null},
+      {label: "D. 6a - 2b", gambar: null}
+    ],
+    jawaban: "A"
+  },
+  {
+    id: 2,
+    topik: "Operasi Aljabar - Perkalian Satu Suku",
+    hots: false,
+    gambar: null,
+    soal: "Hasil perkalian dari 2x(3x - 4) adalah...",
+    opsi: [
+      {label: "A. 6x² - 8x", gambar: null},
+      {label: "B. 6x - 8", gambar: null},
+      {label: "C. 5x² - 4x", gambar: null},
+      {label: "D. 6x² - 4", gambar: null}
+    ],
+    jawaban: "A"
+  },
+  {
+    id: 3,
+    topik: "Operasi Aljabar - Pembagian",
+    hots: false,
+    gambar: null,
+    soal: "Bentuk sederhana dari 12x³y² : 4xy adalah...",
+    opsi: [
+      {label: "A. 3x²y", gambar: null},
+      {label: "B. 3xy", gambar: null},
+      {label: "C. 8x²y", gambar: null},
+      {label: "D. 3x³y", gambar: null}
+    ],
+    jawaban: "A"
+  },
+  {
+    id: 4,
+    topik: "Operasi Aljabar - Substitusi Nilai",
+    hots: false,
+    gambar: null,
+    soal: "Jika x = 3 dan y = -2, maka nilai dari 2x² - 3xy + y adalah...",
+    opsi: [
+      {label: "A. 28", gambar: null},
+      {label: "B. 34", gambar: null},
+      {label: "C. 38", gambar: null},
+      {label: "D. 44", gambar: null}
+    ],
+    jawaban: "B"
+  },
+  {
+    id: 5,
+    topik: "Operasi Aljabar - Perkalian Dua Suku",
+    hots: false,
+    gambar: null,
+    soal: "Hasil dari (x + 3)(x - 5) adalah...",
+    opsi: [
+      {label: "A. x² - 8x - 15", gambar: null},
+      {label: "B. x² + 2x - 15", gambar: null},
+      {label: "C. x² - 2x - 15", gambar: null},
+      {label: "D. x² - 2x + 15", gambar: null}
+    ],
+    jawaban: "C"
+  }
+]
+let currentQuestion = 0, answers = {}, studentData = {}, examStarted = false, examFinished = false;
+let timerInterval, timeLeft = 90 * 60;
+const SCRIPT_URL = "GANTI_DENGAN_URL_WEB_APP_ANDA";
+let violationCount = 0;
+let isBlocked = false;
+const VERIFICATION_PIN = "PJOK2026";
+
+function startExam() {
+    const nama = document.getElementById('inputNama').value.trim();
+    const noPeserta = document.getElementById('inputNoPeserta').value.trim();
+    const kelas = document.getElementById('inputKelas').value;
+    if (!nama || !noPeserta || !kelas) { alert('Harap isi semua data peserta!'); return; }
+    studentData = { nama, noPeserta, kelas };
+    document.getElementById('loginPage').classList.add('hidden');
+    document.getElementById('examPage').classList.remove('hidden');
+    document.getElementById('timerBar').classList.remove('hidden');
+    document.getElementById('studentInfo').textContent = `${nama} | ${kelas}`;
+    examStarted = true;
+    renderQuestionNav();
+    renderQuestion(0);
+    startTimer();
+}
+
+function startTimer() {
+    timerInterval = setInterval(() => {
+        timeLeft--;
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            alert('⏰ Waktu habis! Jawaban otomatis dikirim.');
+            submitExam(true);
+            return;
+        }
+        const h = Math.floor(timeLeft / 3600), m = Math.floor((timeLeft % 3600) / 60), s = timeLeft % 60;
+        document.getElementById('timerDisplay').textContent = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    }, 1000);
+}
+
+function renderQuestionNav() {
+    const nav = document.getElementById('questionNav');
+    nav.innerHTML = '';
+    for (let i = 0; i < SOAL_PG.length; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'q-nav-btn';
+        btn.textContent = i + 1;
+        btn.onclick = () => renderQuestion(i);
+        btn.id = `qnav-${i}`;
+        nav.appendChild(btn);
+    }
+}
+
+function updateQuestionNav() {
+    for (let i = 0; i < SOAL_PG.length; i++) {
+        const btn = document.getElementById(`qnav-${i}`);
+        btn.classList.remove('current', 'answered');
+        if (i === currentQuestion) btn.classList.add('current');
+        if (answers[i] !== undefined) btn.classList.add('answered');
+    }
+}
+
+function renderQuestion(index) {
+    currentQuestion = index;
+    const soal = SOAL_PG[index];
+    const container = document.getElementById('questionContainer');
+    let badgeHTML = soal.hots ? `<span class="question-badge badge-hots">HOTS</span>` : '';
+    let html = `<div class="question-header"><span class="question-number">Soal ${index + 1} dari ${SOAL_PG.length} — ${soal.topik}</span>${badgeHTML}</div>`;
+    if (soal.gambar) html += `<img src="${soal.gambar}" alt="Soal ${index + 1}" class="question-image">`;
+    html += `<div class="question-text">${soal.soal}</div><div class="options">`;
+    
+    soal.opsi.forEach(opt => {
+        const letter = opt.label.charAt(0);
+        const selected = answers[index] === letter ? 'selected' : '';
+        html += `<label class="option ${selected}" onclick="selectOption(${index}, '${letter}', this)">
+            <input type="radio" name="q${index}" value="${letter}" ${selected ? 'checked' : ''}>
+            <span class="option-label">${opt.label}</span>`;
+        if (opt.gambar) html += `<img src="${opt.gambar}" alt="Opsi ${letter}" class="option-image">`;
+        html += `</label>`;
+    });
+    html += `</div>`;
+    container.innerHTML = html;
+    
+    document.getElementById('btnPrev').disabled = index === 0;
+    if (index === SOAL_PG.length - 1) {
+        document.getElementById('btnNext').classList.add('hidden');
+        document.getElementById('btnSubmit').classList.remove('hidden');
+    } else {
+        document.getElementById('btnNext').classList.remove('hidden');
+        document.getElementById('btnSubmit').classList.add('hidden');
+    }
+    document.getElementById('progressFill').style.width = `${(Object.keys(answers).length / SOAL_PG.length) * 100}%`;
+    updateQuestionNav();
+}
+
+function selectOption(qIndex, letter, element) {
+    answers[qIndex] = letter;
+    element.parentElement.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+    element.classList.add('selected');
+    element.querySelector('input').checked = true;
+    document.getElementById('progressFill').style.width = `${(Object.keys(answers).length / SOAL_PG.length) * 100}%`;
+    updateQuestionNav();
+}
+
+function prevQuestion() { if (currentQuestion > 0) renderQuestion(currentQuestion - 1); }
+function nextQuestion() { if (currentQuestion < SOAL_PG.length - 1) renderQuestion(currentQuestion + 1); }
+
+function confirmSubmit() {
+    const unanswered = SOAL_PG.length - Object.keys(answers).length;
+    let msg = 'Apakah Anda yakin ingin mengirim jawaban?';
+    if (unanswered > 0) {
+        msg += '\n⚠️ Masih ada ' + unanswered + ' soal yang belum dijawab.';
+    }
+    msg += '\nJawaban yang sudah dikirim tidak dapat diubah.';
+    if (confirm(msg)) submitExam(false);
+}
+
+async function submitExam(auto, permanentBlock = false) {
+    if (examFinished) return;
+    examFinished = true;
+    clearInterval(timerInterval);
+    let correctCount = 0, pgDetails = [];
+    SOAL_PG.forEach((soal, i) => {
+        const ua = answers[i] || 'Tidak dijawab';
+        const ok = ua === soal.jawaban;
+        if (ok) correctCount++;
+        pgDetails.push({no:soal.id, topik:soal.topik, benar:soal.jawaban, siswa:ua, status:ok?'✅':'❌'});
+    });
+    const scorePG = Math.round((correctCount / SOAL_PG.length) * 100);
+    document.getElementById('examPage').classList.add('hidden');
+    document.getElementById('timerBar').classList.add('hidden');
+    
+    const payload = {
+        nama: studentData.nama, noPeserta: studentData.noPeserta, kelas: studentData.kelas,
+        waktuMulai: new Date().toISOString(), waktuSelesai: new Date().toISOString(), 
+        waktuPengerjaan: formatTime((90*60)-timeLeft),
+        autoSubmit: auto?'Ya':'Tidak', skorPG: scorePG, benarPG: correctCount, totalPG: SOAL_PG.length,
+        pgDetails: JSON.stringify(pgDetails), timestamp: new Date().toISOString(),
+        violationCount: violationCount,
+        statusBlokir: permanentBlock ? 'TERBLOKIR PERMANEN' : 'NORMAL'
+    };
+    try {
+        await fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
+    } catch(e) { console.error('Gagal kirim ke server:', e); }
+    showResult(scorePG, correctCount, SOAL_PG.length, permanentBlock);
+}
+
+function showResult(score, correct, total, isBlockedPermanent = false) {
+    document.getElementById('resultPage').classList.remove('hidden');
+    let grade = score >= 90 ? 'A' : score >= 80 ? 'B' : score >= 70 ? 'C' : score >= 60 ? 'D' : 'E';
+    let status = score >= 75 ? '✅ LULUS' : '❌ BELUM LULUS';
+    if (isBlockedPermanent) status = '🚫 UJIAN DIHENTIKAN KARENA PELANGGARAN';
+    
+    let tableRows = SOAL_PG.map((s,i)=>{
+        const ua=answers[i]||'-';
+        const ok=ua===s.jawaban;
+        return `<tr style="background:${ok?'#e8f5e9':'#ffebee'}">
+            <td style="padding:6px; border:1px solid #ddd; text-align:center;">${s.id}</td>
+            <td style="padding:6px; border:1px solid #ddd;">${s.topik}</td>
+            <td style="padding:6px; border:1px solid #ddd; text-align:center; font-weight:bold;">${s.jawaban}</td>
+            <td style="padding:6px; border:1px solid #ddd; text-align:center;">${ua}</td>
+            <td style="padding:6px; border:1px solid #ddd; text-align:center;">${ok?'✅':'❌'}</td>
+        </tr>`;
+    }).join('');
+    
+    document.getElementById('resultContent').innerHTML = `
+        <div style="text-align:center; font-size:3em; font-weight:bold; color:var(--primary); margin:10px 0;">${score}</div>
+        <div style="text-align:center; font-size:1.2em; color:var(--text-light); margin-bottom:15px;">Nilai Pilihan Ganda</div>
+        <p style="text-align:center; margin:15px 0;">Benar: <strong>${correct}</strong> dari <strong>${total}</strong> soal PG</p>
+        <p style="text-align:center; font-size:1.3em; font-weight:bold;">Grade: ${grade} | ${status}</p>
+        ${violationCount > 0 ? `<p style="text-align:center; color:var(--danger); margin-top:5px;">⚠️ Total Pelanggaran Keamanan: ${violationCount}</p>` : ''}
+        <div style="margin-top:20px; text-align:left; background:#f8f9fa; padding:15px; border-radius:8px; overflow-x:auto;">
+            <h3 style="margin-bottom:10px;">📝 Detail Jawaban PG:</h3>
+            <table style="width:100%; border-collapse:collapse; font-size:0.85em;">
+                <tr style="background:var(--primary); color:white;">
+                    <th style="padding:8px; border:1px solid #ddd;">No</th><th style="padding:8px; border:1px solid #ddd;">Topik</th>
+                    <th style="padding:8px; border:1px solid #ddd;">Benar</th><th style="padding:8px; border:1px solid #ddd;">Siswa</th>
+                    <th style="padding:8px; border:1px solid #ddd;">Status</th>
+                </tr>
+                ${tableRows}
+            </table>
+        </div>`;
+}
+
+function formatTime(s) {
+    const h=Math.floor(s/3600), m=Math.floor((s%3600)/60), sec=s%60;
+    return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+}
+
+// === SISTEM KEAMANAN & ANTI-CHEATING ===
+document.addEventListener('visibilitychange', function() {
+    if (document.hidden && examStarted && !examFinished && !isBlocked) triggerSecurityBlock();
+});
+window.addEventListener('blur', function() {
+    if (examStarted && !examFinished && !isBlocked) {
+        setTimeout(() => { if (document.hidden) triggerSecurityBlock(); }, 400);
+    }
+});
+
+function triggerSecurityBlock() {
+    isBlocked = true;
+    violationCount++;
+    const modal = document.getElementById('securityModal');
+    modal.classList.remove('hidden');
+    modal.style.display = 'flex';
+    document.getElementById('violationBadge').textContent = `Pelanggaran ke-${violationCount}`;
+    
+    if (violationCount >= 3) {
+        document.getElementById('securityTitle').textContent = '🚫 Ujian Dihentikan Permanen';
+        document.getElementById('securityMessage').textContent = 'Anda telah melanggar aturan keamanan 3 kali. Halaman dikunci permanen.';
+        document.getElementById('pinSection').classList.add('hidden');
+        document.getElementById('permanentBlockSection').classList.remove('hidden');
+    } else {
+        document.getElementById('securityTitle').textContent = '⚠️ Halaman Terblokir';
+        document.getElementById('securityMessage').textContent = 'Anda terdeteksi pindah tab, membuka situs lain, atau perangkat sleeping. Masukkan PIN untuk verifikasi.';
+        document.getElementById('pinSection').classList.remove('hidden');
+        document.getElementById('permanentBlockSection').classList.add('hidden');
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinError').textContent = '';
+        document.getElementById('pinInput').focus();
+    }
+}
+
+function verifySecurityPin() {
+    const input = document.getElementById('pinInput').value.trim();
+    if (input === VERIFICATION_PIN) {
+        isBlocked = false;
+        document.getElementById('securityModal').style.display = 'none';
+        document.getElementById('securityModal').classList.add('hidden');
+    } else {
+        document.getElementById('pinError').textContent = '❌ PIN salah! Silakan coba lagi.';
+    }
+}
+
+function forceSubmit() {
+    document.getElementById('securityModal').style.display = 'none';
+    document.getElementById('securityModal').classList.add('hidden');
+    submitExam(true, true);
+}
+</script>
+</body>
+</html>
